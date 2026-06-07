@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaludPlus | Solicitar turno</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  </head>
+  <body class="bg-[#f7f9ff] font-sans text-slate-900">
+    <header class="border-b border-blue-100 bg-white px-6 py-4">
+      <div class="mx-auto flex max-w-6xl items-center justify-between">
+        <a class="text-2xl font-bold text-[#005596]" href="./paciente-dashboard.html">SaludPlus</a>
+        <button data-logout class="rounded-lg border border-slate-300 px-4 py-2 font-semibold">Salir</button>
+      </div>
+    </header>
+    <main class="mx-auto grid max-w-6xl gap-6 p-6 lg:grid-cols-[1fr_360px]">
+      <section class="space-y-6">
+        <div>
+          <p id="patient-label" class="text-sm font-semibold text-[#005596]"></p>
+          <h1 class="text-3xl font-bold">Nueva consulta</h1>
+        </div>
+        <label class="block rounded-xl bg-white p-5 shadow-sm">
+          <span class="text-sm font-semibold">Especialidad</span>
+          <select id="especialidad" class="mt-2 w-full rounded-lg border-slate-300"></select>
+        </label>
+        <div>
+          <h2 class="mb-3 text-xl font-bold">Profesionales disponibles</h2>
+          <div id="medicos-list" class="grid gap-4 md:grid-cols-2"></div>
+        </div>
+      </section>
+      <aside class="rounded-xl bg-white p-5 shadow-sm">
+        <h2 class="text-xl font-bold">Fecha y motivo</h2>
+        <form id="turno-form" class="mt-5 space-y-4">
+          <label class="block">
+            <span class="text-sm font-semibold">Fecha y hora</span>
+            <input id="fecha_hora" class="mt-2 w-full rounded-lg border-slate-300" type="datetime-local" required />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Motivo</span>
+            <input id="motivo" class="mt-2 w-full rounded-lg border-slate-300" placeholder="Control cardiologico" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Observaciones</span>
+            <textarea id="observaciones" class="mt-2 w-full rounded-lg border-slate-300" rows="3"></textarea>
+          </label>
+          <p id="form-message" class="min-h-5 text-sm text-slate-500"></p>
+          <button class="w-full rounded-lg bg-[#005596] px-4 py-3 font-bold text-white" type="submit">Confirmar turno</button>
+        </form>
+      </aside>
+    </main>
+    <script type="module">
+      import { initSolicitarTurno } from "../js/controllers/turnosPacienteController.js";
+      initSolicitarTurno();
+    </script>
+  </body>
+</html>

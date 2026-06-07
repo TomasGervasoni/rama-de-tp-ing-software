@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaludPlus | Sala de espera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="h-screen overflow-hidden bg-[#0B2440] font-sans text-white">
+    <header class="flex h-20 items-center justify-between border-b border-white/10 px-10">
+      <h1 class="text-3xl font-bold">SaludPlus · Sala de espera</h1>
+      <span class="text-blue-100">Sede Central</span>
+    </header>
+    <main class="grid h-[calc(100vh-5rem)] grid-cols-12 gap-8 p-10">
+      <section class="col-span-8 flex flex-col items-center justify-center rounded-2xl bg-[#0a6ebd] shadow-2xl">
+        <p class="text-blue-100">Turno llamado</p>
+        <div id="codigo-actual" class="font-mono text-[12rem] font-extrabold leading-none">--</div>
+        <div id="destino-actual" class="rounded-xl bg-white/10 px-8 py-4 text-4xl font-bold">Esperando llamados</div>
+      </section>
+      <aside class="col-span-4 flex flex-col gap-6">
+        <section class="flex-1 rounded-2xl bg-white/5 p-6">
+          <h2 class="mb-4 text-2xl font-bold">Llamados recientes</h2>
+          <ul id="recientes" class="space-y-3"></ul>
+        </section>
+        <section class="rounded-2xl bg-white/5 p-6">
+          <h2 class="mb-4 font-bold text-blue-100">Próximos</h2>
+          <div id="proximos" class="flex flex-wrap gap-3"></div>
+        </section>
+      </aside>
+    </main>
+    <script type="module">
+      import { initSalaEspera } from "../js/controllers/salaEsperaController.js";
+      initSalaEspera();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaludPlus | Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-[#f7f9ff] font-[Inter] text-slate-900">
+    <main class="flex min-h-screen items-center justify-center p-4">
+      <section class="w-full max-w-md rounded-xl border border-blue-100 bg-white p-8 shadow-xl shadow-blue-100/50">
+        <div class="mb-8 text-center">
+          <h1 class="font-[Poppins] text-4xl font-bold text-[#005596]">SaludPlus</h1>
+          <p class="mt-2 text-slate-600">Ingresá con tu DNI o email.</p>
+        </div>
+
+        <form id="login-form" class="space-y-5">
+          <label class="block">
+            <span class="text-sm font-semibold text-slate-700">DNI o email</span>
+            <input id="identifier" class="mt-2 w-full rounded-lg border-slate-300" autocomplete="username" placeholder="30123456" required />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold text-slate-700">Contraseña</span>
+            <div class="mt-2 flex gap-2">
+              <input id="password" class="w-full rounded-lg border-slate-300" type="password" autocomplete="current-password" placeholder="paciente123" required />
+              <button id="toggle-password" class="rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-600" type="button">Ver</button>
+            </div>
+          </label>
+          <p id="auth-message" class="min-h-5 text-sm text-slate-500"></p>
+          <button class="w-full rounded-lg bg-[#005596] px-4 py-3 font-bold text-white hover:bg-[#0a6ebd]" type="submit">Ingresar</button>
+        </form>
+
+        <div class="mt-6 rounded-lg bg-blue-50 p-4 text-sm text-blue-900">
+          <p class="font-semibold">Usuarios de prueba</p>
+          <p>Paciente: 30123456 / paciente123</p>
+          <p>Secretaria: 11222333 / secretaria123</p>
+          <p>Médico: 20333444 / medico123</p>
+        </div>
+      </section>
+    </main>
+    <script type="module">
+      import { initLogin } from "../js/controllers/authController.js";
+      initLogin();
+    </script>
+  </body>
+</html>

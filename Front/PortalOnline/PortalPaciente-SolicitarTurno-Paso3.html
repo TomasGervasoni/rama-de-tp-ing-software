@@ -1,0 +1,217 @@
+<!DOCTYPE html><script>location.replace("../views/solicitar-turno.html");</script>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Confirmación de Turno | SaludPlus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .step-active-shadow {
+            box-shadow: 0 0 0 4px rgba(10, 110, 189, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#0A6EBD", /* Azul Confianza */
+                        "on-primary": "#ffffff",
+                        "secondary": "#0B2440", /* Azul Noche */
+                        "accent": "#14B8A6", /* Teal Vitalidad */
+                        "background": "#f7f9ff",
+                        "surface": "#ffffff",
+                        "surface-container-low": "#EFF6FF", /* Celeste Calma */
+                        "on-surface": "#0B2440",
+                        "on-surface-variant": "#5B6B7B", /* Gris Sereno */
+                        "outline-variant": "#c1c7d3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Poppins", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-12 h-16 bg-surface shadow-sm border-b border-outline-variant/30">
+<div class="font-headline text-2xl font-bold text-primary">SaludPlus</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">Inicio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">Beneficios</a>
+</nav>
+<div class="flex gap-4">
+<button class="hidden md:block px-6 py-2 text-primary font-bold border border-primary rounded-lg hover:bg-surface-container-low transition-all">Iniciar Sesión</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-bold rounded-lg active:scale-95 transition-transform shadow-md hover:bg-primary/90">Sacar Turno</button>
+</div>
+</header>
+<main class="pt-24 pb-12 px-4">
+<div class="max-w-[800px] mx-auto">
+<!-- Stepper Component -->
+<section class="mb-12">
+<div class="flex items-center justify-between w-full relative">
+<!-- Progress Line Background -->
+<div class="absolute top-5 left-0 w-full h-1 bg-gray-200 -z-10 rounded-full"></div>
+<!-- Active Progress Line -->
+<div class="absolute top-5 left-0 w-full h-1 bg-primary -z-10 rounded-full"></div>
+<!-- Step 1 (Completed) -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-xs md:text-sm font-medium text-on-surface-variant text-center">Especialidad y Médico</span>
+</div>
+<!-- Step 2 (Completed) -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-xs md:text-sm font-medium text-on-surface-variant text-center">Fecha y Horario</span>
+</div>
+<!-- Step 3 (Active) -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold step-active-shadow">
+                            3
+                        </div>
+<span class="text-xs md:text-sm font-bold text-primary text-center">Confirmación</span>
+</div>
+</div>
+</section>
+<!-- Confirmation Section Header -->
+<div class="text-center mb-10">
+<h1 class="font-headline text-3xl md:text-4xl font-bold text-secondary mb-3">Revisá los detalles de tu turno</h1>
+<p class="text-lg text-on-surface-variant">Por favor, verificá que toda la información sea correcta antes de confirmar.</p>
+</div>
+<!-- Summary Card -->
+<div class="bg-surface rounded-2xl shadow-xl overflow-hidden border border-outline-variant/30 mb-10">
+<!-- Header with Doctor Info -->
+<div class="bg-secondary p-6 md:p-8 flex flex-col md:flex-row items-center gap-6">
+<div class="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/30 bg-surface/10 ring-4 ring-secondary">
+<img alt="Dr. Julián Martínez" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLseDMaNKfxXGcmQqGwKy0wNtCg7RbFqzO7AE29aw4WkxlDPTyf77nkFsIeSB1cJKyeX1a495J15zao3G898c_9XKDvRahGvdM1PAwWYc-VuP7Fs8ECAy_eZDdNkRIe6pHmildJPqxSc6EavFIAaJM9q340EBZCCx2Z6nFcInT_yTybWb3enxiWKf3XeAJ4inmyLOZNVC0R4p-cIo04cCXu6roBxqOjN8MkrEQP5NpFQUltqxeE9RemL7g"/>
+</div>
+<div class="text-center md:text-left">
+<h2 class="font-headline text-2xl md:text-3xl text-white font-bold">Dr. Julián Martínez</h2>
+<p class="text-accent font-semibold text-lg">Cardiología Clínica</p>
+</div>
+</div>
+<div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-10">
+<!-- Details Column -->
+<div class="space-y-8">
+<div class="flex items-start gap-5">
+<div class="bg-surface-container-low p-4 rounded-xl text-primary">
+<span class="material-symbols-outlined text-3xl">calendar_today</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">FECHA</p>
+<p class="text-xl font-bold text-secondary">Lunes, 9 de Octubre</p>
+</div>
+</div>
+<div class="flex items-start gap-5">
+<div class="bg-surface-container-low p-4 rounded-xl text-primary">
+<span class="material-symbols-outlined text-3xl">schedule</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">HORARIO</p>
+<p class="text-xl font-bold text-secondary">10:00 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-5">
+<div class="bg-surface-container-low p-4 rounded-xl text-primary">
+<span class="material-symbols-outlined text-3xl">location_on</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">UBICACIÓN</p>
+<p class="text-xl font-bold text-secondary leading-tight">Sede Central - Consultorio 302</p>
+<p class="text-sm text-on-surface-variant mt-1 italic">Av. Rivadavia 1234, CABA</p>
+</div>
+</div>
+</div>
+<!-- Map/Visual Section -->
+<div class="rounded-2xl overflow-hidden relative min-h-[220px] border border-outline-variant/30 shadow-inner group">
+<img alt="Mapa Ubicación" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/AP1WRLvtC5TIUZU-CFrVH3S6ROQ_52j4Jt4qAzcH4dj12ebIVGjdQbs7-4ZQ1cCztWa-ytlRu-6LN7fsAPVnMz2vaXcxnc_QCf11HWEFfDiP8_xMemFIWgvp0dRWdAxw-BRwBaEkBWUdzYlUp5DT9RgtGHsmx3uDwZlElVJ7GFzkVTu5HMaiew-RU6U0Fqdy2yoc-iV8FY3-37ujSEDCS4BF56tje7BAahGmRYfuaIV4MSQfAAL_LDWSBeuC7jY"/>
+<div class="absolute inset-0 bg-secondary/10 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-primary/20">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-sm font-bold text-secondary">Ver en Google Maps</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Confirmation Action -->
+<div class="space-y-8">
+<label class="flex items-center gap-4 cursor-pointer group bg-surface border-2 border-transparent p-6 rounded-2xl shadow-sm hover:border-primary/30 transition-all">
+<div class="flex items-center">
+<input class="h-6 w-6 rounded border-gray-300 text-primary focus:ring-primary transition-all cursor-pointer" id="confirm_details" type="checkbox"/>
+</div>
+<span class="text-lg text-secondary font-medium select-none">
+                        Confirmo que los datos son correctos y asistiré a la cita en el horario indicado.
+                    </span>
+</label>
+<div class="flex flex-col md:flex-row-reverse gap-4">
+<button class="flex-1 px-8 py-5 bg-primary text-on-primary font-bold text-xl rounded-2xl shadow-lg hover:shadow-primary/30 hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-3" onclick="handleConfirm()">
+                        Confirmar turno
+                        <span class="material-symbols-outlined">check_circle</span>
+</button>
+<button class="px-8 py-5 bg-transparent text-primary font-bold text-xl border-2 border-primary rounded-2xl hover:bg-surface-container-low transition-all flex items-center justify-center gap-3" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Volver
+                    </button>
+</div>
+</div>
+<!-- Accessibility Note / Legal Footer -->
+<footer class="mt-12 text-center border-t border-outline-variant/30 pt-8">
+<p class="text-on-surface-variant text-sm max-w-lg mx-auto leading-relaxed">
+<span class="font-bold text-secondary block mb-1">Información Importante:</span>
+                    Recibirás un recordatorio por correo electrónico y SMS 24 horas antes de tu cita. 
+                    Si necesitás cancelar, por favor hacelo con al menos 24hs de antelación para permitir que otro paciente tome el turno.
+                </p>
+</footer>
+</div>
+</main>
+<script>
+        function handleConfirm() {
+            const checkbox = document.getElementById('confirm_details');
+            if (!checkbox.checked) {
+                alert('Por favor, confirmá que los datos son correctos antes de continuar.');
+                checkbox.parentElement.classList.add('border-red-400', 'bg-red-50');
+                setTimeout(() => {
+                    checkbox.parentElement.classList.remove('border-red-400', 'bg-red-50');
+                }, 2000);
+                return;
+            }
+            
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Confirmando...';
+            
+            setTimeout(() => {
+                alert('¡Turno confirmado con éxito! Te hemos enviado un correo de confirmación.');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }, 1500);
+        }
+    </script>
+</body></html>

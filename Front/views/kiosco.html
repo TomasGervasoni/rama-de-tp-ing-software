@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaludPlus | Kiosco</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  </head>
+  <body class="min-h-screen bg-[#0B2440] p-6 font-sans text-white">
+    <main class="mx-auto flex min-h-[calc(100vh-3rem)] max-w-2xl flex-col justify-center">
+      <section class="rounded-2xl bg-white/10 p-8 text-center shadow-2xl">
+        <h1 class="text-4xl font-bold">Registrar ingreso</h1>
+        <p class="mt-3 text-blue-100">Ingresá tu DNI para confirmar llegada.</p>
+        <form id="checkin-form" class="mt-8 space-y-4">
+          <input id="dni" class="w-full rounded-xl border-0 px-5 py-4 text-center text-3xl font-bold text-slate-900" inputmode="numeric" placeholder="30123456" required />
+          <input id="sede_id" class="w-full rounded-xl border-0 px-5 py-3 text-center text-slate-900" type="number" value="1" required />
+          <button class="w-full rounded-xl bg-teal-500 px-4 py-4 text-xl font-bold text-[#00201c]" type="submit">Confirmar ingreso</button>
+        </form>
+        <p id="kiosco-message" class="mt-4 min-h-5 text-sm text-blue-100"></p>
+        <div id="kiosco-result" class="mt-6"></div>
+      </section>
+    </main>
+    <script type="module">
+      import { initKiosco } from "../js/controllers/kioscoController.js";
+      initKiosco();
+    </script>
+  </body>
+</html>

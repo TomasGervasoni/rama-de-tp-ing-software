@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: saludplus-postgres
+    environment:
+      POSTGRES_USER: saludplus
+      POSTGRES_PASSWORD: saludplus
+      POSTGRES_DB: saludplus
+    ports:
+      - "5432:5432"
+    volumes:
+      - saludplus_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saludplus -d saludplus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  saludplus_pgdata:

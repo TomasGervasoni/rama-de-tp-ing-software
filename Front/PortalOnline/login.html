@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="es"><head><script>location.replace("../views/login.html");</script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SaludPlus | Portal de Pacientes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#0a6ebd",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#d3e4ff",
+                        "on-primary-container": "#001c38",
+                        "secondary": "#4a607f",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9ff",
+                        "on-surface": "#0c1d2a",
+                        "surface-variant": "#d4e4f7",
+                        "on-surface-variant": "#414751",
+                        "outline": "#717782",
+                        "outline-variant": "#c1c7d3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#ecf4ff",
+                        "surface-container": "#e2efff",
+                        "surface-container-high": "#d9eafd",
+                        "surface-container-highest": "#d4e4f7",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "xxl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Poppins", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .login-card {
+            box-shadow: 0 10px 40px -10px rgba(10, 110, 189, 0.1);
+        }
+        .bg-medical-pattern {
+            background-color: #f7f9ff;
+            background-image: radial-gradient(#d4e4f7 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-medical-pattern min-h-screen flex items-center justify-center p-4">
+<!-- Container for the entire view -->
+<div class="w-full max-w-[1200px] flex flex-col items-center justify-center gap-10">
+<!-- Logo Section -->
+<div class="flex flex-col items-center gap-4">
+<div class="flex items-center gap-3">
+<div class="size-14 bg-primary flex items-center justify-center rounded-lg text-on-primary">
+<svg class="w-10 h-10" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="text-on-surface font-headline text-[36px] font-bold tracking-tight">SaludPlus</h1>
+</div>
+<p class="text-on-surface-variant font-body text-center max-w-[400px]">
+                Gestión integral de salud para vos y tu familia.
+            </p>
+</div>
+<!-- Main Login Card -->
+<main class="w-full max-w-[480px] bg-surface-container-lowest rounded-lg p-8 md:p-12 login-card border border-surface-container-highest">
+<div class="mb-8 text-center md:text-left">
+<h2 class="text-on-surface font-headline text-3xl font-bold mb-2">Bienvenido</h2>
+<p class="text-on-surface-variant font-body">Ingresá tus credenciales para acceder.</p>
+</div>
+<!-- Login Form -->
+<form action="#" class="space-y-6" onsubmit="event.preventDefault();">
+<!-- DNI / Credential Field -->
+<div class="space-y-2">
+<label class="text-on-surface font-body text-sm font-bold tracking-wide flex items-center gap-2" for="dni">
+<span class="material-symbols-outlined text-[20px] text-primary">badge</span>
+                        DNI O NÚMERO DE CREDENCIAL
+                    </label>
+<input class="w-full h-12 px-4 rounded-lg border-[1.5px] border-outline-variant bg-surface-bright focus:border-primary focus:ring-2 focus:ring-primary-container transition-all outline-none text-on-surface placeholder:text-outline font-body" id="dni" placeholder="Ej: 30123456" type="text">
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-on-surface font-body text-sm font-bold tracking-wide flex items-center gap-2" for="password">
+<span class="material-symbols-outlined text-[20px] text-primary">lock</span>
+                            CONTRASEÑA
+                        </label>
+</div>
+<div class="relative">
+<input class="w-full h-12 px-4 pr-12 rounded-lg border-[1.5px] border-outline-variant bg-surface-bright focus:border-primary focus:ring-2 focus:ring-primary-container transition-all outline-none text-on-surface placeholder:text-outline font-body" id="password" placeholder="••••••••" type="password">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors flex items-center justify-center p-1" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="eye-icon">visibility</span>
+</button>
+</div>
+<div class="flex justify-end">
+<a class="text-primary font-body text-sm font-semibold hover:underline" href="#">¿Olvidaste tu contraseña?</a>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-3 pt-2">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" id="remember" type="checkbox">
+<label class="text-on-surface-variant font-body text-sm select-none cursor-pointer" for="remember">Mantener sesión iniciada</label>
+</div>
+<!-- Action Button -->
+<button class="w-full h-12 bg-primary text-on-primary font-headline font-bold text-base rounded-lg hover:brightness-110 transition-all active:scale-[0.98] shadow-md flex items-center justify-center gap-2 mt-4" type="submit">
+                    Ingresar
+                    <span class="material-symbols-outlined text-xl">login</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-surface-container-highest"></div>
+</div>
+<div class="relative flex justify-center">
+<span class="px-4 bg-surface-container-lowest text-outline font-body font-bold text-xs uppercase tracking-widest">O</span>
+</div>
+</div>
+<!-- Create Account Section -->
+<div class="text-center space-y-4">
+<p class="text-on-surface-variant font-body text-sm">¿Sos nuevo en SaludPlus?</p>
+<button class="w-full h-12 border-2 border-primary text-primary font-headline font-bold text-base rounded-lg hover:bg-surface-container-low transition-all active:scale-[0.98]">
+                    Crear una cuenta
+                </button>
+</div>
+</main>
+<!-- Footer / Support -->
+<footer class="flex flex-col md:flex-row items-center gap-6 text-outline font-body text-xs font-medium">
+<a class="hover:text-primary transition-colors" href="#">Política de Privacidad</a>
+<span class="hidden md:block text-outline-variant">•</span>
+<a class="hover:text-primary transition-colors" href="#">Términos de Servicio</a>
+<span class="hidden md:block text-outline-variant">•</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">help</span>
+<a class="hover:text-primary transition-colors" href="#">Centro de Ayuda</a>
+</div>
+</footer>
+</div>
+<!-- Background Decoration Image -->
+<div class="fixed bottom-0 right-0 p-8 hidden lg:block opacity-40 pointer-events-none">
+<div class="w-80 h-80 rounded-full bg-gradient-to-br from-surface-container-high to-transparent"></div>
+</div>
+
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.textContent = 'visibility';
+            }
+        }
+    </script>
+
+
+</body></html>

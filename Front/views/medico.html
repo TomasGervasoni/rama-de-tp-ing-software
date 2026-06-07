@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaludPlus | Médico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-[#f7f9ff] font-sans text-slate-900">
+    <header class="border-b border-blue-100 bg-white px-6 py-4">
+      <div class="mx-auto flex max-w-6xl items-center justify-between">
+        <h1 id="medico-title" class="text-2xl font-bold text-[#005596]">Agenda médica</h1>
+        <button data-logout class="rounded-lg border border-slate-300 px-4 py-2 font-semibold">Salir</button>
+      </div>
+    </header>
+    <main class="mx-auto max-w-6xl space-y-6 p-6">
+      <section class="rounded-xl bg-white p-6 shadow-sm">
+        <button id="call-next" class="rounded-xl bg-teal-600 px-6 py-4 text-lg font-bold text-white">Llamar al siguiente paciente</button>
+        <p id="medico-message" class="mt-3 min-h-5 text-sm text-[#005596]"></p>
+      </section>
+      <section>
+        <h2 class="mb-4 text-xl font-bold">Turnos asignados</h2>
+        <div id="medico-agenda" class="grid gap-4 md:grid-cols-2"></div>
+      </section>
+    </main>
+    <script type="module">
+      import { initMedico } from "../js/controllers/medicoController.js";
+      initMedico();
+    </script>
+  </body>
+</html>
